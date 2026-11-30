@@ -1,0 +1,18 @@
+{
+  "type": "marsmod:rock_cluster",
+  "config": {
+    "state": {
+      "Name": "marsmod:rock"
+    },
+    "rocks": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 1,
+      "max_inclusive": 3
+    },
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 1.4,
+      "max_exclusive": 2.4
+    }
+  }
+}

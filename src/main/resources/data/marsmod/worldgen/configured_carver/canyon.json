@@ -29,7 +29,7 @@
       "absolute": -2000
     },
     "probability": 0.01,
-    "replaceable": "#marsmod:carver_replaceables",
+    "replaceable": "#marsmod:mars_terrain",
     "shape": {
       "distance_factor": {
         "type": "minecraft:uniform",

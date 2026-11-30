@@ -11,6 +11,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 
 import de.unibremen.marsmod.registry.ModBlocks;
+import de.unibremen.marsmod.world.MarsSurfaceSystem;
 import de.unibremen.marsmod.world.ModBiomes;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
@@ -33,7 +34,7 @@ import net.minecraft.world.level.levelgen.SurfaceSystem;
  * </ul>
  */
 @Mixin(SurfaceSystem.class)
-abstract class SurfaceSystemMixin {
+abstract class SurfaceSystemMixin implements MarsSurfaceSystem {
     /** {@code height} is the first air block above the ground: ground at y 62 or higher, as with vanilla sea level 63. */
     private static final int MARS_PILLAR_MIN_HEIGHT = 63;
 
@@ -47,11 +48,17 @@ abstract class SurfaceSystemMixin {
         return original.call(biome, key) || key == Biomes.ERODED_BADLANDS && biome.is(ModBiomes.ERODED_BADLANDS);
     }
 
-    /** Only on Mars, whose terrain is made of Mars rock; the overworld is left as it is. */
+    /** Mars is the dimension whose terrain is made of Mars rock. */
+    @Override
+    public boolean marsmod$isMars() {
+        return defaultBlock.is(ModBlocks.ROCK.get());
+    }
+
+    /** Only on Mars; the overworld is left as it is. */
     @Inject(method = "erodedBadlandsExtension", at = @At("HEAD"), cancellable = true)
     private void marsmod$noPillarsBelowSeaLevel(BlockColumn column, int blockX, int blockZ, int height, LevelHeightAccessor level,
             CallbackInfo ci) {
-        if (height < MARS_PILLAR_MIN_HEIGHT && defaultBlock.is(ModBlocks.ROCK.get())) {
+        if (height < MARS_PILLAR_MIN_HEIGHT && marsmod$isMars()) {
             ci.cancel();
         }
     }

@@ -4,13 +4,16 @@ import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
 
+import de.unibremen.marsmod.config.MarsConfig;
 import de.unibremen.marsmod.registry.ModBlocks;
 import de.unibremen.marsmod.registry.ModCreativeTabs;
+import de.unibremen.marsmod.registry.ModFeatures;
 import de.unibremen.marsmod.registry.ModItems;
 import de.unibremen.marsmod.registry.ModStructures;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
 
 @Mod(MarsMod.MODID)
 public class MarsMod {
@@ -23,5 +26,7 @@ public class MarsMod {
         ModCreativeTabs.TABS.register(modEventBus);
         ModStructures.TYPES.register(modEventBus);
         ModStructures.PIECES.register(modEventBus);
+        ModFeatures.FEATURES.register(modEventBus);
+        modContainer.registerConfig(ModConfig.Type.COMMON, MarsConfig.SPEC);
     }
 }

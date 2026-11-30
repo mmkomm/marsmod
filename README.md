@@ -29,6 +29,18 @@ Requirements: a JDK to run Gradle (17 or newer). The mod itself targets **Java 2
 
 On Linux and macOS, use `./gradlew`. The versions of Minecraft, NeoForge and the mod are set in `gradle.properties`.
 
+## Configuration
+
+Settings that can be changed without a new build are in `config/marsmod-common.toml` (created on the first start):
+
+| Setting | Default | What it does |
+|---|---|---|
+| `mars.gravity` | 0.38 | Gravity on Mars as a fraction of the Earth's. Jumps are higher, falls slower, and fall damage is reduced in the same proportion |
+
+## World generation
+
+The Mars terrain, biomes and caves are data files in `src/main/resources/data/marsmod/`, written by `tools/worldgen/generate_mars_worldgen.py` from the vanilla data of Minecraft 26.2. The usage is described at the top of the script. To change the terrain, change the constants in the script and run it again, rather than editing the files by hand.
+
 ## License
 
 The code is released under the MIT License (see `LICENSE`). The build files are based on the NeoForge MDK (see `TEMPLATE_LICENSE.txt`).
