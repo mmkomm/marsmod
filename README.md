@@ -13,6 +13,7 @@ A Minecraft mod developed for **The Martian Mindset**, Cluster of Excellence at 
 | `art/` | Textures, models and sounds as delivered by the art team | Art |
 | `art/templates/` | Templates for the art team | — |
 | `docs/` | Project documentation | Both |
+| `deliveries/` | Builds of the mod to try, each with a test guide | Programming |
 
 The art team only works in `art/`. Files there are reviewed and then integrated into `src/main/resources/`, so the art team never has to change anything in `src/`.
 
