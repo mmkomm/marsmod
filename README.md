@@ -36,7 +36,8 @@ Settings that can be changed without a new build are in `config/marsmod-common.t
 
 | Setting | Default | What it does |
 |---|---|---|
-| `mars.gravity` | 0.38 | Gravity on Mars as a fraction of the Earth's. Jumps are higher, falls slower, and fall damage is reduced in the same proportion |
+| `mars.gravity` | 0.38 | Gravity on Mars as a fraction of the Earth's. Falls are slower, and fall damage is reduced in the same proportion |
+| `mars.jump_height` | 3.0 | How many blocks high living beings can jump on Mars; the jump force is worked out from this and the gravity |
 
 ## World generation
 

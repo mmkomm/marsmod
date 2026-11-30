@@ -6,6 +6,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 public final class MarsConfig {
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.DoubleValue GRAVITY;
+    public static final ModConfigSpec.DoubleValue JUMP_HEIGHT;
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
@@ -16,6 +17,11 @@ public final class MarsConfig {
                         "Fall damage is reduced in the same proportion: a fall on Mars hurts like a fall on Earth",
                         "from this fraction of the height. A change applies when an entity next enters Mars or the world is loaded.")
                 .defineInRange("gravity", 0.38, 0.05, 1.0);
+        JUMP_HEIGHT = builder
+                .comment("How high players and other living beings jump on Mars, in blocks: they can jump up onto a wall",
+                        "this high (Earth: 1). The jump force is worked out from this and the gravity above.",
+                        "A change applies when an entity next enters Mars or the world is loaded.")
+                .defineInRange("jump_height", 3.0, 1.0, 10.0);
         builder.pop();
         SPEC = builder.build();
     }
