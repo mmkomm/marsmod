@@ -7,3 +7,6 @@ Am i the problem:D? The different biomes i really likeed, i just caged my self i
 Joris: I think the overall result is pretty great, thanks for your work!
 - We forgot about the clouds a bit: Can you make them much more transparent, like 90%? If not, it would be more correct if there weren't any clouds at all instead of them being like in vanilla. This can be done at a later point.
 - Some craters looked a bit to steep, could you limit the slope of the edges to around 45 degrees max? It would be great to cover ~80% of the slopes with sand as well to not make the craters stand out that much. 
+
+08.12. New info from our scientists: The plastic will NOT be contained in a container.
+I will make a new plastic granules icon if I find the time. The storage block textures for iron and light metal will also change. The current placeholders are okay for the time though.
