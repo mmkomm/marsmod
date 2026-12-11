@@ -10,6 +10,7 @@ import de.unibremen.marsmod.registry.ModCreativeTabs;
 import de.unibremen.marsmod.registry.ModFeatures;
 import de.unibremen.marsmod.registry.ModItems;
 import de.unibremen.marsmod.registry.ModStructures;
+import de.unibremen.marsmod.registry.ModWorldgen;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -27,6 +28,8 @@ public class MarsMod {
         ModStructures.TYPES.register(modEventBus);
         ModStructures.PIECES.register(modEventBus);
         ModFeatures.FEATURES.register(modEventBus);
+        ModWorldgen.DENSITY_FUNCTIONS.register(modEventBus);
+        ModWorldgen.BIOME_SOURCES.register(modEventBus);
         modContainer.registerConfig(ModConfig.Type.COMMON, MarsConfig.SPEC);
     }
 }

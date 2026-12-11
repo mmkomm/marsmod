@@ -32,6 +32,8 @@ abstract class SurfaceRulesContextMixin {
     @Shadow
     private int blockX;
     @Shadow
+    private int blockY;
+    @Shadow
     private int blockZ;
     @Shadow
     private int stoneDepthAbove;
@@ -39,7 +41,8 @@ abstract class SurfaceRulesContextMixin {
     /** The condition is {@code blockY >= getMinSurfaceLevel()}. */
     @Inject(method = "getMinSurfaceLevel", at = @At("RETURN"), cancellable = true)
     private void marsmod$openToTheSky(CallbackInfoReturnable<Integer> cir) {
-        if (((MarsSurfaceSystem) system).marsmod$isMars()) {
+        // blocks that are too deep anyway (nearly all of them) do not need the rest
+        if (blockY >= cir.getReturnValueI() && ((MarsSurfaceSystem) system).marsmod$isMars()) {
             // the air above the block starts at blockY + stoneDepthAbove; open to the sky if that is above the top block
             int topBlock = chunk.getHeight(Heightmap.Types.WORLD_SURFACE_WG, blockX, blockZ);
             cir.setReturnValue(Math.max(cir.getReturnValueI(), topBlock + 1 - stoneDepthAbove));

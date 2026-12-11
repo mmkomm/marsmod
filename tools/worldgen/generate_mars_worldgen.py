@@ -33,6 +33,11 @@ TOP_Y = MIN_Y + HEIGHT - 1
 GRADIENT_PER_BLOCK = -3.0 / 384.0
 VANILLA_TOP_SLIDE = (240, 256)            # vanilla fades the terrain out 80..64 blocks below its top (320)
 
+# ---------- speed ----------
+# The sky is most of the 640 blocks; below these densities the costly parts of the terrain are not worked out.
+SKY_DENSITY = -3.5                        # the 3D noise: on the plains, from about 70 blocks above the land
+NO_ENTRANCES_DENSITY = -1.0               # the vanilla cave entrances
+
 # ---------- huge canyon ----------
 # Part of the terrain (not a carver), so that it can be much wider and deeper than a vanilla canyon.
 # Along the zero line of a large, slow noise the land is lowered by CANYON_DEPTH blocks (not below
@@ -56,14 +61,16 @@ TUBE_HALF_WIDTH = 0.015                   # in noise units: about 2 to 3 blocks 
 TUBE_HEIGHT_UP, TUBE_HEIGHT_DOWN = 3.0, 1.5   # blocks from the centre line to the roof and to the floor
 TUBE_DEPTH, TUBE_DEPTH_VARIATION = 14.0, 10.0  # blocks below the terrain level
 TUBE_REGION_THRESHOLD = 0.0               # higher: fewer regions with tubes
-# Skylights (pit craters): over the Martian lava tubes, parts of the roof have collapsed and left bowl-shaped
-# pits. Here they are dips of the terrain over a tube, deep enough to open it: the entrances to the tubes.
-# A small noise decides where; the pits are deepest in the middle and get shallower towards their ends.
-SKYLIGHT_THRESHOLD = 0.4                  # higher: fewer skylights
-SKYLIGHT_RAMP = 2.5                       # lower: longer, more gradual ends
-SKYLIGHT_WIDTH = 4.0                      # half width of the pit at the surface, in tube half widths
-SKYLIGHT_EXTRA_DEPTH = 5.0                # blocks below the tube centre line, so that the pit opens the tube
-SKYLIGHT_ROOF_RISE = 2.0                  # under a pit the tube roof rises by this times the pit depth
+# Entrances (pit craters): over the Martian lava tubes, parts of the roof have collapsed and left pits. Here a
+# pit is a gentle dip of the terrain over a tube, and the tube rises in a long ramp until it comes out at the
+# bottom of the dip, so that its own curved walls form the mouth of the cave, with
+# slopes under about 45 degrees. A slow noise decides where along a tube.
+ENTRANCE_THRESHOLD = 0.2                  # higher: fewer entrances
+ENTRANCE_RAMP = 2.0                       # lower: longer ramps, more gradual ends
+ENTRANCE_DIP = 10.0                       # depth of the dip, in blocks
+ENTRANCE_WIDTH = 12.0                     # half width of the dip, in tube half widths (about 30 blocks: slopes up to about 27 degrees)
+ENTRANCE_CENTRE = -3.0                    # where the ramp ends: the tube centre line 3 blocks above the bottom of the dip,
+                                          # so that the tube comes out somewhere along the ramp, whatever the height of the ground
 
 # ---------- larger caves ----------
 # Large caverns, bigger than the vanilla caves, deep under the terrain and in some regions only.
@@ -288,34 +295,38 @@ def write_mountain_functions(vanilla):
     lowered = {"type": "minecraft:max",
                "argument1": add((CANYON_FLOOR_Y - 128) / 128.0, mul(CANYON_FLOOR_VARIATION / 128.0, floor_noise)),
                "argument2": add(land, -CANYON_DEPTH / 128.0, mul(-0.2 * CANYON_DEPTH / 128.0, floor_noise))}
-    # the land with the mountains and the huge canyon; mars/offset adds the pits over the lava tubes
+    # the land with the mountains and the huge canyon; mars/offset adds the dips over the lava tube entrances
     write("worldgen/density_function/mars/land_offset.json", {
         "type": "minecraft:flat_cache", "argument": {"type": "minecraft:cache_2d", "argument": {
             "type": "minecraft:add", "argument1": land,
             "argument2": {"type": "minecraft:mul", "argument1": huge_canyon_mask(),
                           "argument2": {"type": "minecraft:add", "argument1": lowered,
                                         "argument2": {"type": "minecraft:mul", "argument1": -1.0, "argument2": land}}}}}})
-    write("worldgen/density_function/mars/land_depth.json",
-          {"type": "minecraft:add", "argument1": mars_gradient(), "argument2": f"{M}:mars/land_offset"})
     write("worldgen/density_function/mars/depth.json",
           {"type": "minecraft:add", "argument1": mars_gradient(), "argument2": f"{M}:mars/offset"})
     cheese = open(os.path.join(df, "sloped_cheese.json")).read()
     assert '"minecraft:overworld/depth"' in cheese
-    write("worldgen/density_function/mars/sloped_cheese.json",
-          json.loads(cheese.replace('"minecraft:overworld/depth"', f'"{M}:mars/depth"')))
+    cheese = json.loads(cheese.replace('"minecraft:overworld/depth"', f'"{M}:mars/depth"'))
+    # land + 3D noise; high above the land the noise (costly) cannot make any terrain, so it is left out there
+    land_shape, noise_3d = cheese["argument1"], cheese["argument2"]
+    assert cheese["type"] == "minecraft:add" and noise_3d == "minecraft:overworld/base_3d_noise", "sloped_cheese changed"
+    land_shape = {"type": "minecraft:cache_once", "argument": land_shape}
+    write("worldgen/density_function/mars/sloped_cheese.json", {
+        "type": "minecraft:range_choice", "input": land_shape, "min_inclusive": -1000000.0, "max_exclusive": SKY_DENSITY,
+        "when_in_range": land_shape, "when_out_of_range": add(land_shape, noise_3d)})
 
 
 def cached_2d(f):
     return {"type": "minecraft:flat_cache", "argument": {"type": "minecraft:cache_2d", "argument": f}}
 
 
-def interpolated(f):
-    """Computed at the corners of the 4 x 8 x 4 noise cells only, and interpolated in between: cheap."""
-    return {"type": "minecraft:interpolated", "argument": f}
-
-
 def square(f):
     return {"type": "minecraft:square", "argument": f}
+
+
+def smoothstep01(t):
+    """3t^2 - 2t^3 for t in 0..1: smooth at both ends, steepest (1.5) in the middle."""
+    return add(mul(3.0, square(t)), mul(-2.0, mul(square(t), t)))
 
 
 def region_gate(name, threshold, steepness=20.0):
@@ -328,50 +339,38 @@ def region_gate(name, threshold, steepness=20.0):
 def write_cave_functions():
     """Density functions of the lava tubes and the caverns: below 0 inside the cave.
 
-    Speed: the final density is computed for every block, so the lava tubes compute their full
-    formula only where two cheap tests say that a tube is near, and the caverns are added inside
-    the vanilla interpolated caves (see add_caverns), computed at the cell corners only. The pits
-    over the tubes are part of the terrain height, a 2D value that is computed once per 4 x 4 blocks.
+    Speed: the final density is computed for every block, so the lava tubes are a density function of the
+    mod that works their place out once per column, and the caverns are added inside the vanilla interpolated
+    caves (see add_caverns), computed at the cell corners only. The dips over the entrances are part of the
+    terrain height, a 2D value that is computed once per 4 x 4 blocks.
     """
     for name, (octave, amplitudes) in {"lava_tube": (-8, [1.0, 0.4]), "lava_tube_depth": (-7, [1.0]),
-                                       "lava_tube_region": (-10, [1.0]), "lava_tube_skylight": (-5, [1.0]),
+                                       "lava_tube_region": (-10, [1.0]), "lava_tube_skylight": (-7, [1.0]),
                                        "cavern": (-7, [1.0, 0.5]), "cavern_region": (-9, [1.0])}.items():
         write(f"worldgen/noise/{name}.json", {"firstOctave": octave, "amplitudes": amplitudes})
-    # lava tubes: (sideways / half width)^2 + (up or down / height)^2 < 1, in a flat-bottomed oval.
-    # They follow the land without the pits, so that they do not dip under them.
+    # lava tubes: (sideways / half width)^2 + (up or down / height)^2 < 1, in a flat-bottomed oval
     line = noise("lava_tube")
-    write("worldgen/density_function/mars/lava_tube_side.json", interpolated(cached_2d(line)))
-    side = f"{M}:mars/lava_tube_side"
-    centre = add(TUBE_DEPTH, mul(TUBE_DEPTH_VARIATION, noise("lava_tube_depth")))
-    below_land = mul(128.0, f"{M}:mars/land_depth")
-    up = interpolated(add(below_land, mul(-1.0, cached_2d(centre))))   # > 0 below the centre line
     inside_region = region_gate("lava_tube_region", TUBE_REGION_THRESHOLD)
-    # pits: a bowl over the tube, down to below its centre line; shallower towards the ends of the pit
-    skylight = clamp01(mul(SKYLIGHT_RAMP, add(-SKYLIGHT_THRESHOLD, noise("lava_tube_skylight"))))
-    bowl = clamp01(add(1.0, mul(-1.0, square(mul(1.0 / (SKYLIGHT_WIDTH * TUBE_HALF_WIDTH), line)))))
     in_region = clamp01(add(1.0, mul(-1.0, inside_region)))
-    write("worldgen/density_function/mars/lava_tube_pit.json",       # depth of the pit in blocks, 0 elsewhere
-          cached_2d(mul(mul(skylight, bowl), mul(in_region, add(centre, SKYLIGHT_EXTRA_DEPTH)))))
-    pit = f"{M}:mars/lava_tube_pit"
-    write("worldgen/density_function/mars/offset.json", cached_2d(add(f"{M}:mars/land_offset", mul(-1.0 / 128.0, pit))))
-    # Under a pit the roof of the tube rises by twice the depth of the pit, so that the tube always opens into
-    # the bottom of the pit, even where the real ground is some blocks higher than the land level.
-    # (Inside the tests below only: the 4-block steps of the pit value are not interpolated, which would cost
-    # on every block, and only show in the crack at the bottom of a pit.)
-    roof = {"type": "minecraft:invert", "argument": add(TUBE_HEIGHT_UP, mul(SKYLIGHT_ROOF_RISE, pit))}
-    vertical = {"type": "minecraft:max", "argument1": mul(1.0 / TUBE_HEIGHT_DOWN, up),
-                "argument2": mul(-1.0, mul(up, roof))}
-    # the region test is only needed near a tube: not interpolated either; its 4-block steps only show where a tube ends
-    tube = add(square(mul(1.0 / TUBE_HALF_WIDTH, side)), square(vertical), -1.0, cached_2d(inside_region))
-    # cheap tests first: near a centre line (rules out most blocks), then near the depth of the tube
-    deepest_pit = TUBE_DEPTH + TUBE_DEPTH_VARIATION + SKYLIGHT_EXTRA_DEPTH
-    near_depth = {"type": "minecraft:range_choice", "input": up,
-                  "min_inclusive": -(TUBE_HEIGHT_UP + SKYLIGHT_ROOF_RISE * deepest_pit + 1.0),
-                  "max_exclusive": TUBE_HEIGHT_DOWN + 1.0, "when_in_range": tube, "when_out_of_range": 1.0}
-    write("worldgen/density_function/mars/lava_tubes.json", {
-        "type": "minecraft:range_choice", "input": side, "min_inclusive": -TUBE_HALF_WIDTH,
-        "max_exclusive": TUBE_HALF_WIDTH, "when_in_range": near_depth, "when_out_of_range": 1.0})
+    # entrances: 0 to 1 along the tube, how far into an entrance
+    write("worldgen/density_function/mars/lava_tube_entrance.json",
+          cached_2d(mul(in_region, clamp01(mul(ENTRANCE_RAMP, add(-ENTRANCE_THRESHOLD, noise("lava_tube_skylight")))))))
+    entrance = f"{M}:mars/lava_tube_entrance"
+    # the dip: a round-bottomed bowl around the tube, ENTRANCE_DIP deep on the tube line
+    across = clamp01(mul(1.0 / (ENTRANCE_WIDTH * TUBE_HALF_WIDTH), {"type": "minecraft:abs", "argument": line}))
+    write("worldgen/density_function/mars/offset.json", cached_2d(add(
+        f"{M}:mars/land_offset", mul(-ENTRANCE_DIP / 128.0, mul(entrance, add(1.0, mul(-1.0, smoothstep01(across))))))))
+    # the tube follows the terrain (with the dip) at its depth, and rises to ENTRANCE_CENTRE in an entrance: late
+    # (with the square), so that its roof stays thick until close to the mouth and the opening is short
+    depth = add(TUBE_DEPTH, mul(TUBE_DEPTH_VARIATION, noise("lava_tube_depth")))
+    centre = add(depth, mul(square(entrance), add(ENTRANCE_CENTRE, mul(-1.0, depth))))
     below_terrain = mul(128.0, f"{M}:mars/depth")               # blocks below the terrain level
+    # worked out in Java, once per column: density functions would be worked out for every block of the world
+    write("worldgen/density_function/mars/lava_tubes.json", {
+        "type": f"{M}:lava_tubes", "side": cached_2d(line),
+        # the terrain level is at y = 128 + 128 * offset (see MOUNTAIN_SCALE)
+        "centre_y": cached_2d(add(128.0, mul(128.0, f"{M}:mars/offset"), mul(-1.0, centre))),
+        "region": cached_2d(inside_region), "half_width": TUBE_HALF_WIDTH, "up": TUBE_HEIGHT_UP, "down": TUBE_HEIGHT_DOWN})
     # caverns: where a large 3D noise is high, deep enough below the terrain and above the bedrock
     cavern = {"type": "minecraft:noise", "noise": f"{M}:cavern", "xz_scale": 1.0, "y_scale": CAVERN_FLATNESS}
     too_shallow = {"type": "minecraft:clamp", "min": 0.0, "max": 4.0,
@@ -380,6 +379,22 @@ def write_cave_functions():
     write("worldgen/density_function/mars/caverns.json", add(
         CAVERN_THRESHOLD, mul(-1.0, cavern), too_shallow, bedrock,
         cached_2d(region_gate("cavern_region", CAVERN_REGION_THRESHOLD, CAVERN_REGION_STEEPNESS))))
+
+
+def no_caves_in_the_sky(final_density):
+    """Vanilla works out the cave entrances (costly) high up in the sky too; they can only remove terrain."""
+    sloped_cheese = {"type": "minecraft:cache_once", "argument": f"{M}:mars/sloped_cheese"}
+
+    def visit(o):
+        if isinstance(o, dict):
+            if o.get("type") == "minecraft:range_choice" and o.get("input") == sloped_cheese:
+                o["when_in_range"] = {"type": "minecraft:range_choice", "input": sloped_cheese, "min_inclusive": -1000000.0,
+                                      "max_exclusive": NO_ENTRANCES_DENSITY, "when_in_range": sloped_cheese,
+                                      "when_out_of_range": o["when_in_range"]}
+                return 1
+            return sum(visit(v) for v in o.values())
+        return sum(visit(v) for v in o) if isinstance(o, list) else 0
+    assert visit(final_density) == 1, "terrain not found"
 
 
 def add_caverns(final_density):
@@ -409,6 +424,9 @@ def main():
     dt["attributes"].pop("minecraft:gameplay/nether_portal_spawns_piglin", None)
     dt["attributes"]["minecraft:visual/sky_color"] = SKY
     dt["attributes"]["minecraft:visual/fog_color"] = SKY
+    # no clouds: without a cloud colour it is 0, fully transparent, and the game
+    # does not draw clouds at all; the day timeline only multiplies it, so it stays 0
+    dt["attributes"].pop("minecraft:visual/cloud_color", None)
     write("dimension_type/mars.json", dt)
 
     # noise settings: vanilla terrain shape, Mars blocks, no water, no lava, no ores, no mobs
@@ -435,11 +453,20 @@ def main():
     router = router.replace('"max": 320.0, "min": -40.0', f'"max": {float(TOP_Y + 1)}, "min": -40.0')
     assert "minecraft:overworld/depth" not in router and json.dumps(vanilla_gradient()) not in router
     ns["noise_router"] = json.loads(router)
+    # vanilla works these out for every block even if aquifers and ore veins are off
+    for unused in ("barrier", "fluid_level_floodedness", "fluid_level_spread", "lava", "vein_toggle", "vein_ridged", "vein_gap"):
+        ns["noise_router"][unused] = 0.0
+    no_caves_in_the_sky(ns["noise_router"]["final_density"])
     # the vanilla caves, plus the caverns and the lava tubes
     write_cave_functions()
     add_caverns(ns["noise_router"]["final_density"])
+    final_density = ns["noise_router"]["final_density"]                     # min(squeeze(terrain), noodle caves)
+    terrain = final_density["argument1"]
+    assert terrain["type"] == "minecraft:squeeze" and terrain["argument"]["type"] == "minecraft:interpolated", "terrain not found"
+    # marked, so that the filling of the chunks can skip the sky: everything else here only removes blocks
+    terrain["argument"] = {"type": f"{M}:terrain", "argument": terrain["argument"]}
     ns["noise_router"]["final_density"] = {
-        "type": "minecraft:min", "argument1": ns["noise_router"]["final_density"], "argument2": f"{M}:mars/lava_tubes"}
+        "type": "minecraft:min", "argument1": final_density, "argument2": f"{M}:mars/lava_tubes"}
 
     def find_bedrock(o):
         if isinstance(o, dict):
@@ -527,11 +554,16 @@ def main():
             humidity = e["parameters"]["humidity"]
             top = humidity[1] if isinstance(humidity, list) else humidity
             biome = f"{M}:eroded_badlands" if top <= HOT_ZONE_DRY else f"{M}:cracked_plains"
+        # vanilla has each surface biome twice, at the surface (depth 0) and below it (depth 1); the Mars biomes do
+        # not depend on the height, so once is enough
+        if e["parameters"]["depth"] != 0.0:
+            assert e["parameters"]["depth"] == 1.0, e["parameters"]["depth"]
+            continue
         entries.append({"biome": biome, "parameters": e["parameters"]})
     write("dimension/mars.json", {
         "type": f"{M}:mars",
         "generator": {"type": "minecraft:noise", "settings": f"{M}:mars",
-                      "biome_source": {"type": "minecraft:multi_noise", "biomes": entries}},
+                      "biome_source": {"type": f"{M}:mars", "biomes": entries}},
     }, indent=None)
     print(f"{len(entries)} biome entries, {len(BIOME_MAP)} biomes")
 

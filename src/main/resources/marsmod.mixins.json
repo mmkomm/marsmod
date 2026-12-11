@@ -4,6 +4,10 @@
   "package": "de.unibremen.marsmod.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "DensityFunctionVisitorMixin",
+    "NoiseBasedChunkGeneratorMixin",
+    "NoiseChunkMixin",
+    "NoiseInterpolatorAccessor",
     "SurfaceRulesContextMixin",
     "SurfaceSystemMixin"
   ],

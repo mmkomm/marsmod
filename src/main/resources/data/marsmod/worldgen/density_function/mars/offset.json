@@ -7,8 +7,93 @@
       "argument1": "marsmod:mars/land_offset",
       "argument2": {
         "type": "minecraft:mul",
-        "argument1": -0.0078125,
-        "argument2": "marsmod:mars/lava_tube_pit"
+        "argument1": -0.078125,
+        "argument2": {
+          "type": "minecraft:mul",
+          "argument1": "marsmod:mars/lava_tube_entrance",
+          "argument2": {
+            "type": "minecraft:add",
+            "argument1": 1.0,
+            "argument2": {
+              "type": "minecraft:mul",
+              "argument1": -1.0,
+              "argument2": {
+                "type": "minecraft:add",
+                "argument1": {
+                  "type": "minecraft:mul",
+                  "argument1": 3.0,
+                  "argument2": {
+                    "type": "minecraft:square",
+                    "argument": {
+                      "type": "minecraft:clamp",
+                      "min": 0.0,
+                      "max": 1.0,
+                      "input": {
+                        "type": "minecraft:mul",
+                        "argument1": 5.555555555555555,
+                        "argument2": {
+                          "type": "minecraft:abs",
+                          "argument": {
+                            "type": "minecraft:noise",
+                            "noise": "marsmod:lava_tube",
+                            "xz_scale": 1.0,
+                            "y_scale": 0.0
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "argument2": {
+                  "type": "minecraft:mul",
+                  "argument1": -2.0,
+                  "argument2": {
+                    "type": "minecraft:mul",
+                    "argument1": {
+                      "type": "minecraft:square",
+                      "argument": {
+                        "type": "minecraft:clamp",
+                        "min": 0.0,
+                        "max": 1.0,
+                        "input": {
+                          "type": "minecraft:mul",
+                          "argument1": 5.555555555555555,
+                          "argument2": {
+                            "type": "minecraft:abs",
+                            "argument": {
+                              "type": "minecraft:noise",
+                              "noise": "marsmod:lava_tube",
+                              "xz_scale": 1.0,
+                              "y_scale": 0.0
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "argument2": {
+                      "type": "minecraft:clamp",
+                      "min": 0.0,
+                      "max": 1.0,
+                      "input": {
+                        "type": "minecraft:mul",
+                        "argument1": 5.555555555555555,
+                        "argument2": {
+                          "type": "minecraft:abs",
+                          "argument": {
+                            "type": "minecraft:noise",
+                            "noise": "marsmod:lava_tube",
+                            "xz_scale": 1.0,
+                            "y_scale": 0.0
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     }
   }
