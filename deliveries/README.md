@@ -15,6 +15,7 @@ Each build has its own folder, named after its date and version: `YYYY-MM-DD_mar
 
 | Build | Content |
 |---|---|
+| `2026-12-10_marsmod-0.1.1` | Work Package 1: no clouds, gentler craters and cave entrances, and much faster world generation |
 | `2026-11-30_marsmod-0.1.0` | Work Package 1, steps 1 to 4: the Mars dimension, terrain, caves, blocks and reduced gravity |
 
 The builds are made from the code in `src/` at the time of the build. Older builds stay here, so that earlier states can be compared.
