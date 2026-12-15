@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": "marsmod:gold_plastic"
+  },
+  "pattern": [
+    "###"
+  ],
+  "result": {
+    "id": "marsmod:gold_plastic_slab",
+    "count": 6
+  }
+}

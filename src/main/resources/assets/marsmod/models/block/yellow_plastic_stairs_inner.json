@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "side": "marsmod:block/yellow_plastic",
+    "bottom": "marsmod:block/yellow_plastic",
+    "top": "marsmod:block/yellow_plastic"
+  }
+}

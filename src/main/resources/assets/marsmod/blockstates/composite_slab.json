@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "marsmod:block/composite_slab"
+    },
+    "type=double": {
+      "model": "marsmod:block/composite_block"
+    },
+    "type=top": {
+      "model": "marsmod:block/composite_slab_top"
+    }
+  }
+}

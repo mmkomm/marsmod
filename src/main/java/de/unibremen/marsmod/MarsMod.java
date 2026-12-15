@@ -9,6 +9,7 @@ import de.unibremen.marsmod.registry.ModBlocks;
 import de.unibremen.marsmod.registry.ModCreativeTabs;
 import de.unibremen.marsmod.registry.ModFeatures;
 import de.unibremen.marsmod.registry.ModItems;
+import de.unibremen.marsmod.registry.ModSounds;
 import de.unibremen.marsmod.registry.ModStructures;
 import de.unibremen.marsmod.registry.ModWorldgen;
 import net.neoforged.bus.api.IEventBus;
@@ -22,6 +23,7 @@ public class MarsMod {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public MarsMod(IEventBus modEventBus, ModContainer modContainer) {
+        ModSounds.SOUNDS.register(modEventBus);
         ModBlocks.BLOCKS.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
         ModCreativeTabs.TABS.register(modEventBus);

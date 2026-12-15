@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "marsmod:yellow_plastic_stairs"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_yellow_plastic": {
+      "conditions": {
+        "items": [
+          {
+            "items": "marsmod:yellow_plastic"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_yellow_plastic"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "marsmod:yellow_plastic_stairs"
+    ]
+  }
+}

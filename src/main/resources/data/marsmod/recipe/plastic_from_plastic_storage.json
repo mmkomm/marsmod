@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "marsmod:plastic_storage"
+  ],
+  "result": {
+    "count": 9,
+    "id": "marsmod:plastic"
+  }
+}

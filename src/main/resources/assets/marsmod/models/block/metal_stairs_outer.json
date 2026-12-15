@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "side": "marsmod:block/metal_sides",
+    "bottom": "marsmod:block/metal_top_bottom",
+    "top": "marsmod:block/metal_top_bottom"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": "marsmod:transparent_block"
+  },
+  "pattern": [
+    "###"
+  ],
+  "result": {
+    "id": "marsmod:transparent_slab",
+    "count": 6
+  }
+}

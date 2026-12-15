@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": "marsmod:composite_block"
+  },
+  "pattern": [
+    "###"
+  ],
+  "result": {
+    "id": "marsmod:composite_slab",
+    "count": 6
+  }
+}

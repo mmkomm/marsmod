@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": {
+      "sprite": "marsmod:block/transparent_block",
+      "force_translucent": true
+    }
+  }
+}

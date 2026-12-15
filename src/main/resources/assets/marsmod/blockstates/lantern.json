@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "face=floor,facing=north": {
+      "model": "marsmod:block/lantern_floor"
+    },
+    "face=floor,facing=east": {
+      "model": "marsmod:block/lantern_floor",
+      "y": 90
+    },
+    "face=floor,facing=south": {
+      "model": "marsmod:block/lantern_floor",
+      "y": 180
+    },
+    "face=floor,facing=west": {
+      "model": "marsmod:block/lantern_floor",
+      "y": 270
+    },
+    "face=wall,facing=north": {
+      "model": "marsmod:block/lantern_wall"
+    },
+    "face=wall,facing=east": {
+      "model": "marsmod:block/lantern_wall",
+      "y": 90
+    },
+    "face=wall,facing=south": {
+      "model": "marsmod:block/lantern_wall",
+      "y": 180
+    },
+    "face=wall,facing=west": {
+      "model": "marsmod:block/lantern_wall",
+      "y": 270
+    },
+    "face=ceiling,facing=north": {
+      "model": "marsmod:block/lantern_ceiling"
+    },
+    "face=ceiling,facing=east": {
+      "model": "marsmod:block/lantern_ceiling",
+      "y": 90
+    },
+    "face=ceiling,facing=south": {
+      "model": "marsmod:block/lantern_ceiling",
+      "y": 180
+    },
+    "face=ceiling,facing=west": {
+      "model": "marsmod:block/lantern_ceiling",
+      "y": 270
+    }
+  }
+}

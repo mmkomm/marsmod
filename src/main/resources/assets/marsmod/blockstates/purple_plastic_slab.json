@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "marsmod:block/purple_plastic_slab"
+    },
+    "type=double": {
+      "model": "marsmod:block/purple_plastic"
+    },
+    "type=top": {
+      "model": "marsmod:block/purple_plastic_slab_top"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "marsmod:red_plastic_slab"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_red_plastic": {
+      "conditions": {
+        "items": [
+          {
+            "items": "marsmod:red_plastic"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_red_plastic"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "marsmod:red_plastic_slab"
+    ]
+  }
+}

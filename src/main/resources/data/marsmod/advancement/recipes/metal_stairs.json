@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "marsmod:metal_stairs"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_metal_block": {
+      "conditions": {
+        "items": [
+          {
+            "items": "marsmod:metal_block"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_metal_block"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "marsmod:metal_stairs"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "side": "marsmod:block/cyan_plastic",
+    "bottom": "marsmod:block/cyan_plastic",
+    "top": "marsmod:block/cyan_plastic"
+  }
+}

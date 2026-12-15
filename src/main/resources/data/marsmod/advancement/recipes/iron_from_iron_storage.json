@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "marsmod:iron_from_iron_storage"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_iron_storage": {
+      "conditions": {
+        "items": [
+          {
+            "items": "marsmod:iron_storage"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_iron_storage"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "marsmod:iron_from_iron_storage"
+    ]
+  }
+}

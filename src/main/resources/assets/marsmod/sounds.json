@@ -1,0 +1,14 @@
+{
+  "block.door.open": {
+    "sounds": [
+      "marsmod:block/door_open"
+    ],
+    "subtitle": "subtitles.marsmod.block.door.open"
+  },
+  "block.door.close": {
+    "sounds": [
+      "marsmod:block/door_close"
+    ],
+    "subtitle": "subtitles.marsmod.block.door.close"
+  }
+}
