@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": "marsmod:silicon",
+    "E": "marsmod:electronics",
+    "L": "marsmod:light_metal"
+  },
+  "pattern": [
+    "SSS",
+    "SES",
+    "LLL"
+  ],
+  "result": {
+    "id": "marsmod:solar_panel"
+  }
+}

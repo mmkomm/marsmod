@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "marsmod:block/regolith_compact",
+    "end": "marsmod:block/regolith"
+  }
+}

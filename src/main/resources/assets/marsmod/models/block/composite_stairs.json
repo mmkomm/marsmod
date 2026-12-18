@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "side": "marsmod:block/composite_sides",
+    "bottom": "marsmod:block/composite_top_bottom",
+    "top": "marsmod:block/composite_top_bottom"
+  }
+}

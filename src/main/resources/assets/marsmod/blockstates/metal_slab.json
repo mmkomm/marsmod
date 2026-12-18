@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "marsmod:block/metal_slab"
+    },
+    "type=double": {
+      "model": "marsmod:block/metal_block"
+    },
+    "type=top": {
+      "model": "marsmod:block/metal_slab_top"
+    }
+  }
+}

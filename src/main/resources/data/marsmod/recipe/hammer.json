@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "I": "marsmod:iron",
+    "P": "marsmod:plastic"
+  },
+  "pattern": [
+    "II",
+    "P ",
+    "P "
+  ],
+  "result": {
+    "id": "marsmod:hammer"
+  }
+}

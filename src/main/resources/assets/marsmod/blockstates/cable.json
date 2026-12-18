@@ -1,0 +1,458 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "marsmod:block/cable_line"
+      },
+      "when": {
+        "east": "side|up",
+        "west": "side|up",
+        "north": "none",
+        "south": "none",
+        "powered": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "marsmod:block/cable_line",
+        "y": 90
+      },
+      "when": {
+        "north": "side|up",
+        "south": "side|up",
+        "east": "none",
+        "west": "none",
+        "powered": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "marsmod:block/cable_knot"
+      },
+      "when": {
+        "OR": [
+          {
+            "north": "none",
+            "east": "none",
+            "south": "none",
+            "west": "none",
+            "powered": "false"
+          },
+          {
+            "north": "side|up",
+            "east": "side|up",
+            "powered": "false"
+          },
+          {
+            "north": "side|up",
+            "west": "side|up",
+            "powered": "false"
+          },
+          {
+            "south": "side|up",
+            "east": "side|up",
+            "powered": "false"
+          },
+          {
+            "south": "side|up",
+            "west": "side|up",
+            "powered": "false"
+          },
+          {
+            "north": "side|up",
+            "east": "none",
+            "south": "none",
+            "west": "none",
+            "powered": "false"
+          },
+          {
+            "east": "side|up",
+            "north": "none",
+            "south": "none",
+            "west": "none",
+            "powered": "false"
+          },
+          {
+            "south": "side|up",
+            "north": "none",
+            "east": "none",
+            "west": "none",
+            "powered": "false"
+          },
+          {
+            "west": "side|up",
+            "north": "none",
+            "east": "none",
+            "south": "none",
+            "powered": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "marsmod:block/cable_arm"
+      },
+      "when": {
+        "OR": [
+          {
+            "north": "side|up",
+            "west": "side|up",
+            "powered": "false"
+          },
+          {
+            "north": "side|up",
+            "east": "side|up",
+            "powered": "false"
+          },
+          {
+            "north": "side|up",
+            "south": "none",
+            "powered": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "marsmod:block/cable_wall"
+      },
+      "when": {
+        "north": "up",
+        "powered": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "marsmod:block/cable_arm",
+        "y": 90
+      },
+      "when": {
+        "OR": [
+          {
+            "east": "side|up",
+            "north": "side|up",
+            "powered": "false"
+          },
+          {
+            "east": "side|up",
+            "south": "side|up",
+            "powered": "false"
+          },
+          {
+            "east": "side|up",
+            "west": "none",
+            "powered": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "marsmod:block/cable_wall",
+        "y": 90
+      },
+      "when": {
+        "east": "up",
+        "powered": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "marsmod:block/cable_arm",
+        "y": 180
+      },
+      "when": {
+        "OR": [
+          {
+            "south": "side|up",
+            "east": "side|up",
+            "powered": "false"
+          },
+          {
+            "south": "side|up",
+            "west": "side|up",
+            "powered": "false"
+          },
+          {
+            "south": "side|up",
+            "north": "none",
+            "powered": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "marsmod:block/cable_wall",
+        "y": 180
+      },
+      "when": {
+        "south": "up",
+        "powered": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "marsmod:block/cable_arm",
+        "y": 270
+      },
+      "when": {
+        "OR": [
+          {
+            "west": "side|up",
+            "south": "side|up",
+            "powered": "false"
+          },
+          {
+            "west": "side|up",
+            "north": "side|up",
+            "powered": "false"
+          },
+          {
+            "west": "side|up",
+            "east": "none",
+            "powered": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "marsmod:block/cable_wall",
+        "y": 270
+      },
+      "when": {
+        "west": "up",
+        "powered": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "marsmod:block/cable_line_active"
+      },
+      "when": {
+        "east": "side|up",
+        "west": "side|up",
+        "north": "none",
+        "south": "none",
+        "powered": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "marsmod:block/cable_line_active",
+        "y": 90
+      },
+      "when": {
+        "north": "side|up",
+        "south": "side|up",
+        "east": "none",
+        "west": "none",
+        "powered": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "marsmod:block/cable_knot_active"
+      },
+      "when": {
+        "OR": [
+          {
+            "north": "none",
+            "east": "none",
+            "south": "none",
+            "west": "none",
+            "powered": "true"
+          },
+          {
+            "north": "side|up",
+            "east": "side|up",
+            "powered": "true"
+          },
+          {
+            "north": "side|up",
+            "west": "side|up",
+            "powered": "true"
+          },
+          {
+            "south": "side|up",
+            "east": "side|up",
+            "powered": "true"
+          },
+          {
+            "south": "side|up",
+            "west": "side|up",
+            "powered": "true"
+          },
+          {
+            "north": "side|up",
+            "east": "none",
+            "south": "none",
+            "west": "none",
+            "powered": "true"
+          },
+          {
+            "east": "side|up",
+            "north": "none",
+            "south": "none",
+            "west": "none",
+            "powered": "true"
+          },
+          {
+            "south": "side|up",
+            "north": "none",
+            "east": "none",
+            "west": "none",
+            "powered": "true"
+          },
+          {
+            "west": "side|up",
+            "north": "none",
+            "east": "none",
+            "south": "none",
+            "powered": "true"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "marsmod:block/cable_arm_active"
+      },
+      "when": {
+        "OR": [
+          {
+            "north": "side|up",
+            "west": "side|up",
+            "powered": "true"
+          },
+          {
+            "north": "side|up",
+            "east": "side|up",
+            "powered": "true"
+          },
+          {
+            "north": "side|up",
+            "south": "none",
+            "powered": "true"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "marsmod:block/cable_wall_active"
+      },
+      "when": {
+        "north": "up",
+        "powered": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "marsmod:block/cable_arm_active",
+        "y": 90
+      },
+      "when": {
+        "OR": [
+          {
+            "east": "side|up",
+            "north": "side|up",
+            "powered": "true"
+          },
+          {
+            "east": "side|up",
+            "south": "side|up",
+            "powered": "true"
+          },
+          {
+            "east": "side|up",
+            "west": "none",
+            "powered": "true"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "marsmod:block/cable_wall_active",
+        "y": 90
+      },
+      "when": {
+        "east": "up",
+        "powered": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "marsmod:block/cable_arm_active",
+        "y": 180
+      },
+      "when": {
+        "OR": [
+          {
+            "south": "side|up",
+            "east": "side|up",
+            "powered": "true"
+          },
+          {
+            "south": "side|up",
+            "west": "side|up",
+            "powered": "true"
+          },
+          {
+            "south": "side|up",
+            "north": "none",
+            "powered": "true"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "marsmod:block/cable_wall_active",
+        "y": 180
+      },
+      "when": {
+        "south": "up",
+        "powered": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "marsmod:block/cable_arm_active",
+        "y": 270
+      },
+      "when": {
+        "OR": [
+          {
+            "west": "side|up",
+            "south": "side|up",
+            "powered": "true"
+          },
+          {
+            "west": "side|up",
+            "north": "side|up",
+            "powered": "true"
+          },
+          {
+            "west": "side|up",
+            "east": "none",
+            "powered": "true"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "marsmod:block/cable_wall_active",
+        "y": 270
+      },
+      "when": {
+        "west": "up",
+        "powered": "true"
+      }
+    }
+  ]
+}

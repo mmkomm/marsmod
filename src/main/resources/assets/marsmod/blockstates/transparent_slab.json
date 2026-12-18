@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "marsmod:block/transparent_slab"
+    },
+    "type=double": {
+      "model": "marsmod:block/transparent_block"
+    },
+    "type=top": {
+      "model": "marsmod:block/transparent_slab_top"
+    }
+  }
+}

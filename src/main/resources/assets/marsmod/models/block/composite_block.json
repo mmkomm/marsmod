@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "marsmod:block/composite_sides",
+    "end": "marsmod:block/composite_top_bottom"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "marsmod:plastic",
+    "E": "marsmod:electronics"
+  },
+  "pattern": [
+    "P",
+    "E"
+  ],
+  "result": {
+    "id": "marsmod:lantern",
+    "count": 32
+  }
+}

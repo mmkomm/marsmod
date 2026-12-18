@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "marsmod:regolith_compact"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_regolith_loose": {
+      "conditions": {
+        "items": [
+          {
+            "items": "marsmod:regolith_loose"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_regolith_loose"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "marsmod:regolith_compact"
+    ]
+  }
+}

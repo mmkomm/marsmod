@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "marsmod:composite_stairs"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_composite_block": {
+      "conditions": {
+        "items": [
+          {
+            "items": "marsmod:composite_block"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_composite_block"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "marsmod:composite_stairs"
+    ]
+  }
+}

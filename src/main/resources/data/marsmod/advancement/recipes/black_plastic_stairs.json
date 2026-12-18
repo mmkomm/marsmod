@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "marsmod:black_plastic_stairs"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_black_plastic": {
+      "conditions": {
+        "items": [
+          {
+            "items": "marsmod:black_plastic"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_black_plastic"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "marsmod:black_plastic_stairs"
+    ]
+  }
+}

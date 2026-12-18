@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": "marsmod:metal_block"
+  },
+  "pattern": [
+    "###"
+  ],
+  "result": {
+    "id": "marsmod:metal_slab",
+    "count": 6
+  }
+}

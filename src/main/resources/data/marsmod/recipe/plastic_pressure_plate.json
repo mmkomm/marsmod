@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "marsmod:plastic"
+  },
+  "pattern": [
+    "PP"
+  ],
+  "result": {
+    "id": "marsmod:plastic_pressure_plate"
+  }
+}

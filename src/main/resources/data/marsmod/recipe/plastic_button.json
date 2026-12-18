@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "marsmod:plastic"
+  },
+  "pattern": [
+    "P"
+  ],
+  "result": {
+    "id": "marsmod:plastic_button"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": "marsmod:white_plastic"
+  },
+  "pattern": [
+    "###"
+  ],
+  "result": {
+    "id": "marsmod:white_plastic_slab",
+    "count": 6
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "marsmod:block/plastic_ladder",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "marsmod:block/plastic_ladder"
+    },
+    "facing=south": {
+      "model": "marsmod:block/plastic_ladder",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "marsmod:block/plastic_ladder",
+      "y": 270
+    }
+  }
+}

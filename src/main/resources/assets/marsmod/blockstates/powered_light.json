@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "marsmod:block/powered_light_idle"
+    },
+    "active=true": {
+      "model": "marsmod:block/powered_light_active"
+    }
+  }
+}

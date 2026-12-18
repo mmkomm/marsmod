@@ -43,6 +43,10 @@ Settings that can be changed without a new build are in `config/marsmod-common.t
 
 The Mars terrain, biomes and caves are data files in `src/main/resources/data/marsmod/`, written by `tools/worldgen/generate_mars_worldgen.py` from the vanilla data of Minecraft 26.2. The usage is described at the top of the script. To change the terrain, change the constants in the script and run it again, rather than editing the files by hand.
 
+## Blocks and items
+
+The block states, models, textures, names, loot tables, recipes and tags of the blocks and items are written into `src/main/resources/` by `tools/assets/generate_block_assets.py`, from the files in `art/` and the vanilla data of Minecraft 26.2. After changing a texture in `art/` or a recipe in the script, run it again; the usage is described at the top of the script.
+
 ## License
 
 The code is released under the MIT License (see `LICENSE`). The build files are based on the NeoForge MDK (see `TEMPLATE_LICENSE.txt`).

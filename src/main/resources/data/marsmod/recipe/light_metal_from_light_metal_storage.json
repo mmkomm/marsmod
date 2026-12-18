@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "marsmod:light_metal_storage"
+  ],
+  "result": {
+    "count": 9,
+    "id": "marsmod:light_metal"
+  }
+}

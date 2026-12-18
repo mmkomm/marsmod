@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "marsmod:block/transparent_block"
+    }
+  }
+}

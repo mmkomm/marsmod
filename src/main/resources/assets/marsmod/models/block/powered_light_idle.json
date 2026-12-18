@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "marsmod:block/powered_light_sides_idle",
+    "end": "marsmod:block/powered_light_top_bottom_idle"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "charge=0": {
+      "model": "marsmod:block/battery_0"
+    },
+    "charge=1": {
+      "model": "marsmod:block/battery_1"
+    },
+    "charge=2": {
+      "model": "marsmod:block/battery_2"
+    },
+    "charge=3": {
+      "model": "marsmod:block/battery_3"
+    },
+    "charge=4": {
+      "model": "marsmod:block/battery_4"
+    }
+  }
+}

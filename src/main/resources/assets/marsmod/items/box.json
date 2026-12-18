@@ -1,0 +1,10 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "marsmod:item/box",
+    "model": {
+      "type": "minecraft:chest",
+      "texture": "marsmod:box"
+    }
+  }
+}

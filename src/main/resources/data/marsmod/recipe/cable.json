@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "marsmod:plastic",
+    "L": "marsmod:light_metal"
+  },
+  "pattern": [
+    "PPP",
+    "LLL",
+    "PPP"
+  ],
+  "result": {
+    "id": "marsmod:cable",
+    "count": 12
+  }
+}

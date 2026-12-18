@@ -1,0 +1,13 @@
+{
+  "parent": "minecraft:block/template_glass_pane_side",
+  "textures": {
+    "pane": {
+      "sprite": "marsmod:block/transparent_block",
+      "force_translucent": true
+    },
+    "edge": {
+      "sprite": "marsmod:block/transparent_pane_edge",
+      "force_translucent": true
+    }
+  }
+}

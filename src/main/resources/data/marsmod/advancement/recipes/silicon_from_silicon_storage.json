@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "marsmod:silicon_from_silicon_storage"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_silicon_storage": {
+      "conditions": {
+        "items": [
+          {
+            "items": "marsmod:silicon_storage"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_silicon_storage"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "marsmod:silicon_from_silicon_storage"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "marsmod:block/plastic_storage_top",
+    "bottom": "marsmod:block/plastic_storage_bottom",
+    "side": "marsmod:block/plastic_storage_sides"
+  }
+}
