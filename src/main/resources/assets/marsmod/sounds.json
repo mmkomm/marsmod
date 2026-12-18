@@ -10,5 +10,11 @@
       "marsmod:block/door_close"
     ],
     "subtitle": "subtitles.marsmod.block.door.close"
+  },
+  "block.power": {
+    "sounds": [
+      "marsmod:block/power_loop"
+    ],
+    "subtitle": "subtitles.marsmod.block.power"
   }
 }

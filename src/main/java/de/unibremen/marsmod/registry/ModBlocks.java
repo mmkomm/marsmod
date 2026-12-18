@@ -7,9 +7,19 @@ import java.util.function.Function;
 import java.util.function.UnaryOperator;
 
 import de.unibremen.marsmod.MarsMod;
+import de.unibremen.marsmod.block.BatteryBlock;
+import de.unibremen.marsmod.block.BoxBlock;
+import de.unibremen.marsmod.block.CableBlock;
+import de.unibremen.marsmod.block.EnergyBlock;
+import de.unibremen.marsmod.block.FlagBlock;
+import de.unibremen.marsmod.block.LampBlock;
 import de.unibremen.marsmod.block.MarsLanternBlock;
+import de.unibremen.marsmod.block.SignalBeaconBlock;
+import de.unibremen.marsmod.block.SolarPanelBlock;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.ColorRGBA;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ButtonBlock;
 import net.minecraft.world.level.block.ColoredFallingBlock;
@@ -22,11 +32,14 @@ import net.minecraft.world.level.block.PressurePlateBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.StandingSignBlock;
 import net.minecraft.world.level.block.TransparentBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
+import net.minecraft.world.level.block.WallSignBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
+import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -103,6 +116,33 @@ public final class ModBlocks {
     /** Small lamp that replaces the torch; it needs no power. */
     public static final DeferredBlock<MarsLanternBlock> LANTERN = BLOCKS.registerBlock("lantern", MarsLanternBlock::new,
             p -> p.mapColor(MapColor.SNOW).noCollision().instabreak().lightLevel(state -> 14).sound(SoundType.LANTERN).pushReaction(PushReaction.DESTROY));
+
+    // ---------- furniture ----------
+    private static final WoodType PLASTIC_SIGN_TYPE = WoodType.register(new WoodType(MarsMod.MODID + ":plastic", BASE, SoundType.METAL, SoundType.METAL,
+            SoundEvents.IRON_TRAPDOOR_CLOSE, SoundEvents.IRON_TRAPDOOR_OPEN));
+    public static final DeferredBlock<StandingSignBlock> PLASTIC_SIGN = BLOCKS.registerBlock("plastic_sign", p -> new StandingSignBlock(PLASTIC_SIGN_TYPE, p), ModBlocks::sign);
+    public static final DeferredBlock<WallSignBlock> PLASTIC_WALL_SIGN = BLOCKS.registerBlock("plastic_wall_sign", p -> new WallSignBlock(PLASTIC_SIGN_TYPE, p),
+            p -> sign(p).overrideLootTable(PLASTIC_SIGN.get().getLootTable()).overrideDescription(PLASTIC_SIGN.get().getDescriptionId()));
+    public static final DeferredBlock<FlagBlock> FLAG = BLOCKS.registerBlock("flag", FlagBlock::new,
+            p -> p.mapColor(MapColor.METAL).strength(1.0F).sound(SoundType.METAL).noOcclusion().noCollision().pushReaction(PushReaction.DESTROY));
+    public static final DeferredBlock<BedBlock> BED = BLOCKS.registerBlock("bed", p -> new BedBlock(DyeColor.BLACK, p),
+            p -> p.mapColor(MapColor.COLOR_BLACK).strength(0.4F).sound(SoundType.METAL).noOcclusion().pushReaction(PushReaction.DESTROY));
+    public static final DeferredBlock<BoxBlock> BOX = BLOCKS.registerBlock("box", BoxBlock::new, p -> plastic(p, MapColor.SNOW));
+
+    // ---------- energy ----------
+    public static final DeferredBlock<CableBlock> CABLE = BLOCKS.registerBlock("cable", CableBlock::new,
+            p -> p.mapColor(MapColor.COLOR_BLACK).noCollision().instabreak().sound(SoundType.METAL).pushReaction(PushReaction.DESTROY));
+    public static final DeferredBlock<SolarPanelBlock> SOLAR_PANEL = BLOCKS.registerBlock("solar_panel", SolarPanelBlock::new,
+            p -> p.mapColor(MapColor.COLOR_BLACK).strength(1.5F).sound(SoundType.METAL).noOcclusion());
+    public static final DeferredBlock<BatteryBlock> BATTERY = BLOCKS.registerBlock("battery", BatteryBlock::new, p -> metal(p, MapColor.SNOW));
+    public static final DeferredBlock<LampBlock> POWERED_LIGHT = BLOCKS.registerBlock("powered_light", LampBlock::new,
+            p -> p.mapColor(MapColor.SNOW).strength(0.6F).sound(SoundType.GLASS).lightLevel(state -> state.getValue(EnergyBlock.ACTIVE) ? 15 : 0));
+    public static final DeferredBlock<SignalBeaconBlock> SIGNAL_BEACON = BLOCKS.registerBlock("signal_beacon", SignalBeaconBlock::new,
+            p -> p.mapColor(MapColor.SNOW).strength(0.8F).sound(SoundType.METAL).noOcclusion());
+
+    private static BlockBehaviour.Properties sign(BlockBehaviour.Properties p) {
+        return p.mapColor(MapColor.SNOW).forceSolidOn().noCollision().strength(1.0F);
+    }
 
     private static BlockBehaviour.Properties metal(BlockBehaviour.Properties p, MapColor color) {
         return p.mapColor(color).requiresCorrectToolForDrops().strength(3.0F, 6.0F).sound(SoundType.METAL);

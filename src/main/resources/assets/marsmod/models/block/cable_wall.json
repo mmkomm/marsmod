@@ -1,0 +1,63 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "marsmod:block/cable_straight",
+    "line": "marsmod:block/cable_straight",
+    "knot": "marsmod:block/cable_crossing"
+  },
+  "elements": [
+    {
+      "from": [
+        7,
+        0,
+        0
+      ],
+      "to": [
+        9,
+        16,
+        1
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            7,
+            16,
+            9
+          ],
+          "texture": "#line",
+          "rotation": 90
+        },
+        "west": {
+          "uv": [
+            0,
+            7,
+            16,
+            8
+          ],
+          "texture": "#line",
+          "rotation": 90
+        },
+        "east": {
+          "uv": [
+            0,
+            7,
+            16,
+            8
+          ],
+          "texture": "#line",
+          "rotation": 90
+        },
+        "up": {
+          "uv": [
+            0,
+            7,
+            1,
+            8
+          ],
+          "texture": "#line"
+        }
+      }
+    }
+  ]
+}

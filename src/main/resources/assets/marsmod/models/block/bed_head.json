@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/template_bed_head",
+  "textures": {
+    "particle": "marsmod:block/bed_down",
+    "down": "marsmod:block/bed_down",
+    "north": "marsmod:block/bed_head_north",
+    "east": "marsmod:block/bed_head_east",
+    "west": "marsmod:block/bed_head_west",
+    "up": "marsmod:block/bed_head_up"
+  }
+}

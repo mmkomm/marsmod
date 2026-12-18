@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "marsmod:plastic",
+    "I": "marsmod:iron",
+    "E": "marsmod:electronics"
+  },
+  "pattern": [
+    "PPP",
+    "IEI",
+    "PPP"
+  ],
+  "result": {
+    "id": "marsmod:battery"
+  }
+}

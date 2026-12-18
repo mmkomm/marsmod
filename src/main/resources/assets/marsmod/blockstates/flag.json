@@ -1,0 +1,112 @@
+{
+  "variants": {
+    "half=lower,rotation=0": {
+      "model": "marsmod:block/flag_rot_0"
+    },
+    "half=upper,rotation=0": {
+      "model": "marsmod:block/flag_upper"
+    },
+    "half=lower,rotation=1": {
+      "model": "marsmod:block/flag_rot_1"
+    },
+    "half=upper,rotation=1": {
+      "model": "marsmod:block/flag_upper"
+    },
+    "half=lower,rotation=2": {
+      "model": "marsmod:block/flag_rot_2"
+    },
+    "half=upper,rotation=2": {
+      "model": "marsmod:block/flag_upper"
+    },
+    "half=lower,rotation=3": {
+      "model": "marsmod:block/flag_rot_3"
+    },
+    "half=upper,rotation=3": {
+      "model": "marsmod:block/flag_upper"
+    },
+    "half=lower,rotation=4": {
+      "model": "marsmod:block/flag_rot_0",
+      "y": 90
+    },
+    "half=upper,rotation=4": {
+      "model": "marsmod:block/flag_upper"
+    },
+    "half=lower,rotation=5": {
+      "model": "marsmod:block/flag_rot_1",
+      "y": 90
+    },
+    "half=upper,rotation=5": {
+      "model": "marsmod:block/flag_upper"
+    },
+    "half=lower,rotation=6": {
+      "model": "marsmod:block/flag_rot_2",
+      "y": 90
+    },
+    "half=upper,rotation=6": {
+      "model": "marsmod:block/flag_upper"
+    },
+    "half=lower,rotation=7": {
+      "model": "marsmod:block/flag_rot_3",
+      "y": 90
+    },
+    "half=upper,rotation=7": {
+      "model": "marsmod:block/flag_upper"
+    },
+    "half=lower,rotation=8": {
+      "model": "marsmod:block/flag_rot_0",
+      "y": 180
+    },
+    "half=upper,rotation=8": {
+      "model": "marsmod:block/flag_upper"
+    },
+    "half=lower,rotation=9": {
+      "model": "marsmod:block/flag_rot_1",
+      "y": 180
+    },
+    "half=upper,rotation=9": {
+      "model": "marsmod:block/flag_upper"
+    },
+    "half=lower,rotation=10": {
+      "model": "marsmod:block/flag_rot_2",
+      "y": 180
+    },
+    "half=upper,rotation=10": {
+      "model": "marsmod:block/flag_upper"
+    },
+    "half=lower,rotation=11": {
+      "model": "marsmod:block/flag_rot_3",
+      "y": 180
+    },
+    "half=upper,rotation=11": {
+      "model": "marsmod:block/flag_upper"
+    },
+    "half=lower,rotation=12": {
+      "model": "marsmod:block/flag_rot_0",
+      "y": 270
+    },
+    "half=upper,rotation=12": {
+      "model": "marsmod:block/flag_upper"
+    },
+    "half=lower,rotation=13": {
+      "model": "marsmod:block/flag_rot_1",
+      "y": 270
+    },
+    "half=upper,rotation=13": {
+      "model": "marsmod:block/flag_upper"
+    },
+    "half=lower,rotation=14": {
+      "model": "marsmod:block/flag_rot_2",
+      "y": 270
+    },
+    "half=upper,rotation=14": {
+      "model": "marsmod:block/flag_upper"
+    },
+    "half=lower,rotation=15": {
+      "model": "marsmod:block/flag_rot_3",
+      "y": 270
+    },
+    "half=upper,rotation=15": {
+      "model": "marsmod:block/flag_upper"
+    }
+  }
+}

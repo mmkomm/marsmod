@@ -7,6 +7,8 @@ public final class MarsConfig {
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.DoubleValue GRAVITY;
     public static final ModConfigSpec.DoubleValue JUMP_HEIGHT;
+    public static final ModConfigSpec.DoubleValue SOLAR_POWER;
+    public static final ModConfigSpec.DoubleValue BATTERY_MINUTES;
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
@@ -22,6 +24,14 @@ public final class MarsConfig {
                         "this high (Earth: 1). The jump force is worked out from this and the gravity above.",
                         "A change applies when an entity next enters Mars or the world is loaded.")
                 .defineInRange("jump_height", 3.0, 1.0, 10.0);
+        builder.pop();
+        builder.push("energy");
+        SOLAR_POWER = builder
+                .comment("How many devices one solar panel can power while the sun is high.")
+                .defineInRange("solar_power", 2.0, 0.1, 100.0);
+        BATTERY_MINUTES = builder
+                .comment("How many minutes one device runs on a full battery. The night lasts about 10 minutes.")
+                .defineInRange("battery_minutes", 10.0, 0.1, 1000.0);
         builder.pop();
         SPEC = builder.build();
     }

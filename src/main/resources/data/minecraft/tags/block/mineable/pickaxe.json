@@ -48,6 +48,15 @@
     "marsmod:door",
     "marsmod:trapdoor",
     "marsmod:truss",
-    "marsmod:lantern"
+    "marsmod:lantern",
+    "marsmod:flag",
+    "marsmod:bed",
+    "marsmod:box",
+    "marsmod:plastic_sign",
+    "marsmod:plastic_wall_sign",
+    "marsmod:solar_panel",
+    "marsmod:battery",
+    "marsmod:powered_light",
+    "marsmod:signal_beacon"
   ]
 }

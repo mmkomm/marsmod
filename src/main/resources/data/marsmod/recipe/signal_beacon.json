@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": "marsmod:electronics",
+    "P": "marsmod:plastic"
+  },
+  "pattern": [
+    "E",
+    "P",
+    "P"
+  ],
+  "result": {
+    "id": "marsmod:signal_beacon"
+  }
+}

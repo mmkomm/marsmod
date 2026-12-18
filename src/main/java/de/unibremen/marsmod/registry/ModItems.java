@@ -1,11 +1,15 @@
 package de.unibremen.marsmod.registry;
 
 import de.unibremen.marsmod.MarsMod;
+import de.unibremen.marsmod.item.BatteryItem;
+import de.unibremen.marsmod.item.NavigationToolItem;
+import net.minecraft.world.item.BedItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.BrushItem;
 import net.minecraft.world.item.DoubleHighBlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ShovelItem;
+import net.minecraft.world.item.SignItem;
 import net.minecraft.world.item.ToolMaterial;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -61,6 +65,22 @@ public final class ModItems {
     static {
         blockItems(ModBlocks.TRAPDOOR, ModBlocks.PLASTIC_PRESSURE_PLATE, ModBlocks.PLASTIC_BUTTON, ModBlocks.TRUSS, ModBlocks.LANTERN);
     }
+
+    // ---------- furniture ----------
+    public static final DeferredItem<BlockItem> BOX = ITEMS.registerSimpleBlockItem(ModBlocks.BOX);
+    public static final DeferredItem<BedItem> BED = ITEMS.registerItem("bed", p -> new BedItem(ModBlocks.BED.get(), p.stacksTo(1).useBlockDescriptionPrefix()));
+    public static final DeferredItem<SignItem> PLASTIC_SIGN = ITEMS.registerItem("plastic_sign",
+            p -> new SignItem(ModBlocks.PLASTIC_SIGN.get(), ModBlocks.PLASTIC_WALL_SIGN.get(), p.stacksTo(16).useBlockDescriptionPrefix()));
+    public static final DeferredItem<DoubleHighBlockItem> FLAG = ITEMS.registerItem("flag",
+            p -> new DoubleHighBlockItem(ModBlocks.FLAG.get(), p.stacksTo(16).useBlockDescriptionPrefix()));
+
+    // ---------- energy ----------
+    public static final DeferredItem<BlockItem> SOLAR_PANEL = ITEMS.registerSimpleBlockItem(ModBlocks.SOLAR_PANEL);
+    public static final DeferredItem<BlockItem> CABLE = ITEMS.registerSimpleBlockItem(ModBlocks.CABLE);
+    public static final DeferredItem<BatteryItem> BATTERY = ITEMS.registerItem("battery", p -> new BatteryItem(ModBlocks.BATTERY.get(), p.useBlockDescriptionPrefix()));
+    public static final DeferredItem<BlockItem> POWERED_LIGHT = ITEMS.registerSimpleBlockItem(ModBlocks.POWERED_LIGHT);
+    public static final DeferredItem<BlockItem> SIGNAL_BEACON = ITEMS.registerSimpleBlockItem(ModBlocks.SIGNAL_BEACON);
+    public static final DeferredItem<NavigationToolItem> NAVIGATION_TOOL = ITEMS.registerItem("navigation_tool", p -> new NavigationToolItem(p.stacksTo(1)));
 
     private static DeferredItem<Item> tank(String name) {
         return ITEMS.registerSimpleItem(name, p -> p.stacksTo(16));
